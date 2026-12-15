@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .dashboard-card {
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .dashboard-card h1 {
+            color: #252545;
+            margin-bottom: 10px;
+        }
+
+        .user-info {
+            margin: 25px 0;
+            padding: 18px;
+            background: #f5f6ff;
+            border-radius: 10px;
+        }
+
+        .user-info p {
+            margin: 10px 0;
+        }
+
+        #logoutBtn {
+            margin-top: 10px;
+            background: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-card">
+        <div class="avatar" id="userInitial">U</div>
+
+        <h1>Welcome!</h1>
+        <h2 id="userName">Loading...</h2>
+
+        <div class="user-info">
+            <p><strong>Email:</strong></p>
+            <p id="userEmail">Loading...</p>
+            <p><strong>Account Status:</strong> Active</p>
+        </div>
+
+        <button id="logoutBtn">Logout</button>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("accessToken");
+
+        if (!token) {
+            window.location.href = "index.html";
+        }
+
+        async function loadProfile() {
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:8000/me",
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": `Bearer ${token}`
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    localStorage.removeItem("accessToken");
+                    window.location.href = "index.html";
+                    return;
+                }
+
+                const user = await response.json();
+
+                document.getElementById("userName").textContent = user.name;
+                document.getElementById("userEmail").textContent = user.email;
+                document.getElementById("userInitial").textContent =
+                    user.name.charAt(0).toUpperCase();
+
+            } catch (error) {
+                alert("Unable to connect to server");
+                console.error(error);
+            }
+        }
+
+        loadProfile();
+
+        document.getElementById("logoutBtn").addEventListener("click", function() {
+            localStorage.removeItem("accessToken");
+            window.location.href = "index.html";
+        });
+    </script>
+
+</body>
+</html>

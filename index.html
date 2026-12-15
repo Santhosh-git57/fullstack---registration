@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration & Login</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="auth-card">
+
+        <h2 id="formTitle">Create Account</h2>
+
+        <!-- Registration Form -->
+        <form id="registerForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="regEmail" placeholder="Email" required>
+<input
+    type="password"
+    id="regPassword"
+    placeholder="Password (minimum 8 characters)"
+    minlength="8"
+    required
+>            <button type="submit">Register</button>
+        </form>
+
+        <!-- Login Form -->
+        <form id="loginForm" style="display: none;">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p id="toggleText">
+            Already have an account?
+            <a href="#" id="showLogin">Login</a>
+        </p>
+
+    </div>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
